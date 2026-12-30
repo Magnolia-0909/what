@@ -23,7 +23,8 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 refresh.py || test -s news.json
-      - run: mkdir public && cp index.html news.json public/
+      - run: python3 directory.py || echo '{}' > episodes.json
+      - run: mkdir public && cp index.html news.json episodes.json public/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
