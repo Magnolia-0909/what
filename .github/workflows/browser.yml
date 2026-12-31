@@ -62,7 +62,7 @@ jobs:
               p.fill('#n','keep')
               report('selected')
               click('#save')
-              click('#shelves button')
+              click('.journalRow')
               report('shelf')
               click('#close')
               search(1)
@@ -70,7 +70,7 @@ jobs:
               click('#close')
               click('#memoryLink')
               p.reload(wait_until='domcontentloaded')
-              click('#shelves button')
+              click('.journalRow')
               report('reload')
               click('#close')
               search(2)
@@ -97,7 +97,23 @@ jobs:
               assert '未评分' in report('cleared')[1]
               click('#close')
               click('#memoryLink')
-              assert p.locator('#shelves button').count()==2
+              assert p.locator('.journalRow').count()==2
+              assert p.locator('.folder').count()==1
+              assert p.locator('.folderCount').inner_text()=='2 期'
+              assert '历史测试2' in p.locator('.journalRow').first.inner_text()
+              click('.folder')
+              assert p.locator('.folderHead').is_visible()
+              assert p.locator('.journalRow').count()==2
+              stamps=p.locator('.journalRow time').evaluate_all('els=>els.map(e=>e.dateTime)')
+              assert stamps[0]>stamps[1]
+              p.locator('.journalRow').last.click()
+              report('shelf')
+              p.fill('#d','2020-01-01')
+              click('#save')
+              assert p.locator('.journalRow time').evaluate_all('els=>els.map(e=>e.dateTime)')==stamps
+              click('.folderHead button')
+              assert p.locator('.folder').count()==1
+              print('PASS grouped shelf, timestamps and editing')
               click('#homeLink')
               p.fill('#q','测试节目')
               click('#f button')
@@ -120,7 +136,7 @@ jobs:
               click('#stars [aria-label="5 星"]')
               p.fill('#n','keep')
               click('#save')
-              p.locator('#shelves button').filter(has_text='消失的阿富汗女人').click()
+              p.locator('.journalRow').filter(has_text='消失的阿富汗女人').click()
               assert report('shelf')[0]==5
               click('#close')
               click('#homeLink')
@@ -131,8 +147,20 @@ jobs:
               click('#close')
               p.reload(wait_until='domcontentloaded')
               click('#memoryLink')
-              p.locator('#shelves button').filter(has_text='消失的阿富汗女人').click()
+              p.locator('.journalRow').filter(has_text='消失的阿富汗女人').click()
               assert report('reload')[0]==5
               print('PASS live episode search, platform links and persistence')
+              click('#close')
+              assert p.locator('.folder').count()==2
+              assert p.locator('.journalRow').count()==3
+              p.locator('.folder').filter(has_text='时雨集').click()
+              assert p.locator('.journalRow').count()==1
+              click('.folderHead button')
+              assert p.locator('.journalRow').count()==3
+              for width in [375, 1280]:
+                  p.set_viewport_size({'width':width,'height':844})
+                  assert p.evaluate('document.documentElement.scrollWidth<=window.innerWidth')
+                  assert p.locator('.journalRow').first.is_visible()
+              print('PASS mobile and desktop layout, folder filtering and back')
               browser.close()
           PY
