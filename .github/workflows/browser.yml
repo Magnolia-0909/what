@@ -1,0 +1,77 @@
+name: Browser checks
+on:
+  push:
+    paths: ['.github/workflows/browser.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mobile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install playwright==1.52.0
+      - run: |
+          python -u - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from urllib.parse import parse_qs,urlparse
+          import json
+          with sync_playwright() as engine:
+              browser=engine.chromium.launch(channel='chrome',headless=True)
+              p=browser.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True)
+              p.set_default_timeout(9000)
+              def fixture(route):
+                  params=parse_qs(urlparse(route.request.url).query)
+                  items=[]
+                  if params.get('entity')==['podcastEpisode']:
+                      for i in [1,2]:
+                          items.append(dict(kind='podcast-episode',trackId=100+i,trackName='历史测试'+str(i),collectionName='样本库外测试节目',description='历史与社会',trackTimeMillis=720000,trackViewUrl='https://podcasts.apple.com/cn/podcast/id99?i='+str(100+i)))
+                  route.fulfill(json={'results':items},headers={'Access-Control-Allow-Origin':'*'})
+              p.route('https://itunes.apple.com/**',fixture)
+              p.on('pageerror',lambda e:print('JS error',e))
+              p.goto('https://magnolia-0909.github.io/what/',wait_until='domcontentloaded')
+              click=p.click
+              p.fill('input[placeholder="你的昵称"]','Test')
+              p.get_by_text('开始我的旅程',exact=True).click()
+              p.locator('summary').filter(has_text='历史与人文').click()
+              p.get_by_role('button',name='历史',exact=True).click()
+              p.get_by_text('看看热门播客',exact=True).click()
+              p.get_by_text('生成我的推荐',exact=True).click()
+              p.locator('#results .entry').first.wait_for()
+              print('recommendation:',p.locator('#results .entry').first.inner_text())
+              def search(i):
+                  click('#homeLink')
+                  p.fill('#q','历史测试')
+                  click('#f button')
+                  p.locator('#results .entry').filter(has_text='历史测试'+str(i)).first.click()
+              def report(tag):
+                  p.wait_for_selector('#modal[open]')
+                  stars=p.locator('#stars .on').count()
+                  label=p.locator('#stars').inner_text()
+                  print(tag,stars,label,p.input_value('#n'),p.inner_text('#save'))
+                  return stars,label
+              search(1)
+              report('new')
+              click('#stars [aria-label="5 星"]')
+              p.fill('#n','keep')
+              report('selected')
+              click('#save')
+              click('#shelves button')
+              report('shelf')
+              click('#close')
+              search(1)
+              report('search')
+              click('#close')
+              click('#memoryLink')
+              p.reload(wait_until='domcontentloaded')
+              click('#shelves button')
+              report('reload')
+              click('#close')
+              search(2)
+              click('#stars [aria-label="5 星"]')
+              p.fill('#n','wish')
+              click('#wish')
+              click('#shelves button')
+              report('wish')
+              browser.close()
+          PY
