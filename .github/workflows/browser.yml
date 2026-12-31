@@ -10,8 +10,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - run: pip install playwright==1.52.0
       - run: |
+          printf '{}' > episodes.json
+          python -m http.server 8000 --bind 127.0.0.1 &
           python -u - <<'PY'
           from playwright.sync_api import sync_playwright
           from urllib.parse import parse_qs,urlparse
@@ -27,9 +32,10 @@ jobs:
                       for i in [1,2]:
                           items.append(dict(kind='podcast-episode',trackId=100+i,trackName='历史测试'+str(i),collectionName='样本库外测试节目',description='历史与社会',trackTimeMillis=720000,trackViewUrl='https://podcasts.apple.com/cn/podcast/id99?i='+str(100+i)))
                   route.fulfill(json={'results':items},headers={'Access-Control-Allow-Origin':'*'})
+              p.route('**/episodes.json',lambda r:r.fulfill(json={}))
               p.route('https://itunes.apple.com/**',fixture)
               p.on('pageerror',lambda e:print('JS error',e))
-              p.goto('https://magnolia-0909.github.io/what/',wait_until='domcontentloaded')
+              p.goto('http://127.0.0.1:8000/',wait_until='domcontentloaded')
               click=p.click
               p.fill('input[placeholder="你的昵称"]','Test')
               p.get_by_text('开始我的旅程',exact=True).click()
@@ -49,9 +55,14 @@ jobs:
                   stars=p.locator('#stars .on').count()
                   label=p.locator('#stars').inner_text()
                   print(tag,stars,label,p.input_value('#n'),p.inner_text('#save'))
+                  if tag in ['selected','shelf','search','reload','wish','wishlist reload']:
+                      assert stars==5 and '5 星' in label and '0 星' not in label
+                      assert p.input_value('#n')==('wish' if tag.startswith('wish') else 'keep')
                   return stars,label
+              assert '样本库外测试节目' in p.locator('#results .entry').first.inner_text()
               search(1)
-              report('new')
+              assert p.locator('#results .entry').count()==2
+              assert '未评分' in report('new')[1]
               click('#stars [aria-label="5 星"]')
               p.fill('#n','keep')
               report('selected')
@@ -73,5 +84,37 @@ jobs:
               click('#wish')
               click('#shelves button')
               report('wish')
+              click('#close')
+              p.reload(wait_until='domcontentloaded')
+              click('#wanted')
+              click('#shelves button')
+              report('wishlist reload')
+              p.get_by_text('评为零星',exact=True).click()
+              click('#wish')
+              search(2)
+              assert '0 星' in report('explicit zero')[1]
+              click('#save')
+              search(2)
+              assert '0 星' in report('promoted')[1] and p.input_value('#n')=='wish'
+              p.get_by_text('清除评分',exact=True).click()
+              click('#save')
+              search(2)
+              assert '未评分' in report('cleared')[1]
+              click('#close')
+              click('#memoryLink')
+              assert p.locator('#shelves button').count()==2
+              click('#homeLink')
+              p.fill('#q','测试节目')
+              click('#f button')
+              click('.topicFollow button')
+              p.locator('.topicFollow button').filter(has_text='测试节目').wait_for()
+              print('PASS ratings, note, dedup, wishlist, topic follow')
+              p.unroute('https://itunes.apple.com/**')
+              p.unroute('**/episodes.json')
+              p.set_default_timeout(42000)
+              p.fill('#q','时雨集')
+              click('#f button')
+              p.locator('.topicFollow button').wait_for()
+              print('real search results:',p.locator('#results .entry').count(),p.inner_text('#results')[:160])
               browser.close()
           PY
