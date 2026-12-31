@@ -3,7 +3,7 @@
 *{box-sizing:border-box}body{--red:#782f32;--ink:#312920;--line:#dcd5ca;background:#fcfaf5;color:var(--ink);font:16px/1.55 "Times New Roman","Songti SC","Noto Serif CJK SC",serif;margin:0}button,input,textarea{font:inherit;color:inherit;background:none;border:none;min-width:0;padding:0}button{cursor:pointer}button:hover,a:hover{color:var(--red)}header,.flex,form,.entry,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding:16px 5%;border-bottom:1px solid var(--line)}.logo{font-size:36px;font-style:italic;letter-spacing:-2px;color:var(--red);line-height:1.3}.logo span{font-size:17px;letter-spacing:4px;font-style:normal;margin-left:13px}.signature{font-size:18px;font-style:italic}main{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 80px)}section{padding:clamp(32px,4vw,74px) clamp(30px,5vw,102px);min-width:0}#memory{background:radial-gradient(ellipse at 30% 15%,#fffef94d,transparent 66%),linear-gradient(125deg,#f1ebdf,#ebe1d1);border-right:1px solid var(--line)}h1,h2,p{margin:0}h1{font-size:clamp(40px,4.6vw,80px);font-weight:400;letter-spacing:-.05em;line-height:1.1}h1 i{color:var(--red)}.sub{font-size:15px;letter-spacing:3px;margin-top:7px;color:#726454}small,.meta{font-size:14px;color:#796c5d}#stats{margin:32px 0 26px;border-block:1px solid #a492784f;padding:14px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}#stats b{font:italic 34px "Times New Roman";color:var(--red);padding:0 5px}#stats div{white-space:nowrap}.shelf{display:grid;grid-template-columns:repeat(3,1fr);column-gap:6%;padding:0 4%;margin:36px 0 48px;position:relative}.shelf:after{content:'';position:absolute;top:100%;height:11px;width:100%;background:repeating-linear-gradient(1deg,#58392814 0 1px,transparent 1px 4px),linear-gradient(#ddc6a4,#ba9772 32%,#a7805c 90%,#866448);border-radius:2px;box-shadow:0 3px 4px #38241344,0 14px 18px #432c1940}.cover{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:2px}.shelf button{position:relative;box-shadow:2px 3px 5px #37261455,7px 6px 12px #37261424;transition:transform .22s;min-width:0}.shelf button:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#fff2,#0001 3%,transparent 4%);border:1px solid #30281414}.shelf button:hover,.shelf button:focus-visible{transform:translateY(-8px)}.shelf button:hover:before,.shelf button:focus-visible:before{content:attr(aria-label);font-size:14px;position:absolute;bottom:104%;left:0;background:#fcfaf5;padding:5px;box-shadow:0 2px 8px #0001;z-index:2;width:100%}
 form{margin:30px 0 34px;border-bottom:1px solid #746451;padding:0 0 12px}form input{flex:1;outline:none}form:focus-within{border-color:var(--red);box-shadow:0 1px var(--red)}.solid{background:var(--red);color:white;padding:10px 22px;border-radius:30px;white-space:nowrap}.solid:hover{background:#592126;color:white}.entry{padding:17px 0;text-align:left;width:100%;border-bottom:1px solid var(--line);gap:18px}.entry .cover{width:clamp(68px,6vw,108px);flex:none}.entry div{flex:1;min-width:0;overflow-wrap:anywhere}.entry strong{font-weight:500;font-size:18px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.entry small{display:block;margin-top:6px}.entry em{font-style:normal;font-size:23px;color:var(--red)}h2{font-weight:normal;font-size:23px}.text{color:var(--red);text-decoration:underline;text-underline-offset:5px;font-size:15px}nav{display:none}dialog{border:0;color:inherit;background:#fcfaf5;padding:30px;width:min(94vw,530px);max-height:90dvh;box-shadow:0 22px 70px #20140844}dialog::backdrop{background:#251b1366;backdrop-filter:blur(3px)}dialog .cover{width:88px;flex:none}dialog h2{overflow-wrap:anywhere}dialog .flex{justify-content:flex-start}dialog h2{line-height:1.35;margin-bottom:6px}#close{float:right;font-size:28px;width:36px}details{margin:16px 0}summary{cursor:pointer;color:var(--red)}#desc{white-space:pre-wrap;max-height:180px;overflow:auto;overflow-wrap:anywhere}dialog input,textarea{width:100%;padding:8px;border:1px solid var(--line);margin:4px 0 12px;border-radius:3px}label{display:block;flex:1;min-width:0}#stars button{font-size:30px;color:#cdc4b5;padding-right:8px}#stars button:last-child{font-size:16px}#stars .on{color:var(--red)}#save{flex:1}#note{margin-top:15px;color:var(--red)}#manual{margin-top:24px}#status{color:var(--red)}[hidden]{display:none!important}
 @media(max-width:800px){main{display:block}header{padding:10px 6%}.logo{font-size:30px}.signature{font-size:16px}section{padding:34px 6% 112px;min-height:calc(100dvh - 60px)}h1{font-size:46px}body:not(.mem) #memory,body.mem #home{display:none}nav{display:flex;position:fixed;bottom:0;width:100%;background:#fcfaf5;border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom));z-index:4}nav a{width:50%;text-align:center;font-size:19px;color:#776f65;text-decoration:none}nav svg{display:block;margin:auto;width:24px;height:24px}nav a[aria-current=page]{color:var(--red);font-style:italic;font-weight:bold}dialog{padding:18px}.entry{gap:12px}.entry strong{font-size:17px}#stats b{font-size:28px}.solid{padding:9px 16px}#stats{margin:22px 0}.shelf{margin-top:28px}}
-.choices{display:flex;gap:clamp(12px,2vw,34px);margin:0 0 22px;border-bottom:1px solid var(--line)}.choices button{font-size:16px;padding:7px 0;white-space:nowrap}.choices [aria-pressed=true]{border-bottom:2px solid var(--red);color:var(--red);font-weight:bold}#story{border-left:2px solid var(--red);padding:4px 0 4px 18px;margin-bottom:24px}#story .choices{border:0;margin-bottom:10px}#story h2{margin:8px 0;line-height:1.4}#story p{margin-bottom:12px}#story a{margin-right:16px}.intro,.entry .why{display:block;color:var(--red);margin-top:8px;font-size:14px}form{margin-bottom:14px}#welcome{width:min(94vw,570px);padding:clamp(18px,4vw,36px);overscroll-behavior:contain}#welcome h2{font-size:29px;margin:8px 0}#welcome p{margin:8px 0 15px}#welcome small{display:block}#welcome form{display:block;border:0;margin:16px 0;box-shadow:none}#welcome .text{display:inline-block;margin:10px 15px 10px 0}#welcome .solid{margin:12px 12px 10px 0}.pill{border:1px solid var(--line);padding:7px 12px;border-radius:22px;margin:4px 5px 4px 0;font-size:15px}.pill[aria-pressed=true]{background:var(--red);color:white;border-color:var(--red)}.pick{display:grid;grid-template-columns:1fr auto auto;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.pick small{font-size:13px}.actions{position:sticky;bottom:-1px;background:#fcfaf5;display:flex;justify-content:space-between}#warning{color:var(--red)}#account{max-width:32vw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#questions{overflow-wrap:anywhere}@media(max-width:540px){.signature{display:none}.pick .pill{padding:7px 10px}}.shelf{margin:14px 0 62px}.shelf .caption{position:absolute;top:calc(100% + 17px);left:0;width:100%;font-size:14px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.emptyArt{display:grid;place-items:center;background:#f9f4e8}.shelf button{align-self:start}#wish{border:1px solid var(--red);border-radius:28px;padding:10px 12px;flex:1;color:var(--red);white-space:nowrap}#modal .flex:has(#save){flex-wrap:wrap}#modal #save{padding-inline:12px}#shelves small{display:block;margin-top:15px}#story{padding:0;border:0}.headline{display:block;width:100%;text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);line-height:1.5;overflow-wrap:anywhere}.headline small{display:block;font-size:13px;margin-bottom:3px}.headline[aria-pressed=true],.reports{background:#f4ece2;border-left:2px solid var(--red);color:var(--red)}#story .reports a{display:block;font-size:14px;padding:5px 10px;text-decoration:none;overflow-wrap:anywhere}.reports{padding-bottom:8px}#story>.flex{margin-bottom:10px}#guestHint{font-size:14px;color:var(--red);margin-bottom:12px}#welcome .rememberBox{display:flex;align-items:center;gap:9px;margin:9px 0 12px;cursor:pointer;font-size:16px}#welcome .rememberBox input{width:18px;height:18px;accent-color:var(--red);margin:0;padding:0;flex:none}@media(max-width:760px){input,textarea,select{font-size:16px!important}dialog{width:94vw!important;max-width:94vw!important;max-height:89dvh!important;padding:20px!important;overflow:auto}#modal .flex:last-of-type{flex-wrap:wrap;gap:10px}#modal .flex:last-of-type button{font-size:15px;padding:10px}nav{padding-bottom:max(8px,env(safe-area-inset-bottom))}#questions,.pick,button{overflow-wrap:anywhere}#questions input:not([type=checkbox]){width:100%}}.platforms{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0}.platforms a,.platforms button{font-size:15px;padding:6px 0;line-height:1.5;overflow-wrap:anywhere}#title>div{min-width:0;overflow-wrap:anywhere}#questions details{border-bottom:1px solid var(--line);padding:8px 0;margin:0}#questions summary{cursor:pointer;padding:7px 0}.selectedTags .pill{background:var(--red);color:white}#questions>.solid{margin-top:12px}</style>
+.choices{display:flex;gap:clamp(12px,2vw,34px);margin:0 0 22px;border-bottom:1px solid var(--line)}.choices button{font-size:16px;padding:7px 0;white-space:nowrap}.choices [aria-pressed=true]{border-bottom:2px solid var(--red);color:var(--red);font-weight:bold}#story{border-left:2px solid var(--red);padding:4px 0 4px 18px;margin-bottom:24px}#story .choices{border:0;margin-bottom:10px}#story h2{margin:8px 0;line-height:1.4}#story p{margin-bottom:12px}#story a{margin-right:16px}.intro,.entry .why{display:block;color:var(--red);margin-top:8px;font-size:14px}form{margin-bottom:14px}#welcome{width:min(94vw,570px);padding:clamp(18px,4vw,36px);overscroll-behavior:contain}#welcome h2{font-size:29px;margin:8px 0}#welcome p{margin:8px 0 15px}#welcome small{display:block}#welcome form{display:block;border:0;margin:16px 0;box-shadow:none}#welcome .text{display:inline-block;margin:10px 15px 10px 0}#welcome .solid{margin:12px 12px 10px 0}.pill{border:1px solid var(--line);padding:7px 12px;border-radius:22px;margin:4px 5px 4px 0;font-size:15px}.pill[aria-pressed=true]{background:var(--red);color:white;border-color:var(--red)}.pick{display:grid;grid-template-columns:1fr auto auto;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.pick small{font-size:13px}.actions{position:sticky;bottom:-1px;background:#fcfaf5;display:flex;justify-content:space-between}#warning{color:var(--red)}#account{max-width:32vw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#questions{overflow-wrap:anywhere}@media(max-width:540px){.signature{display:none}.pick .pill{padding:7px 10px}}.shelf{margin:14px 0 62px}.shelf .caption{position:absolute;top:calc(100% + 17px);left:0;width:100%;font-size:14px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.emptyArt{display:grid;place-items:center;background:#f9f4e8}.shelf button{align-self:start}#wish{border:1px solid var(--red);border-radius:28px;padding:10px 12px;flex:1;color:var(--red);white-space:nowrap}#modal .flex:has(#save){flex-wrap:wrap}#modal #save{padding-inline:12px}#shelves small{display:block;margin-top:15px}#story{padding:0;border:0}.headline{display:block;width:100%;text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);line-height:1.5;overflow-wrap:anywhere}.headline small{display:block;font-size:13px;margin-bottom:3px}.headline[aria-pressed=true],.reports{background:#f4ece2;border-left:2px solid var(--red);color:var(--red)}#story .reports a{display:block;font-size:14px;padding:5px 10px;text-decoration:none;overflow-wrap:anywhere}.reports{padding-bottom:8px}#story>.flex{margin-bottom:10px}#guestHint{font-size:14px;color:var(--red);margin-bottom:12px}#welcome .rememberBox{display:flex;align-items:center;gap:9px;margin:9px 0 12px;cursor:pointer;font-size:16px}#welcome .rememberBox input{width:18px;height:18px;accent-color:var(--red);margin:0;padding:0;flex:none}@media(max-width:760px){input,textarea,select{font-size:16px!important}dialog{width:94vw!important;max-width:94vw!important;max-height:89dvh!important;padding:20px!important;overflow:auto}#modal .flex:last-of-type{flex-wrap:wrap;gap:10px}#modal .flex:last-of-type button{font-size:15px;padding:10px}nav{padding-bottom:max(8px,env(safe-area-inset-bottom))}#questions,.pick,button{overflow-wrap:anywhere}#questions input:not([type=checkbox]){width:100%}}.platforms{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0}.platforms a,.platforms button{font-size:15px;padding:6px 0;line-height:1.5;overflow-wrap:anywhere}#title>div{min-width:0;overflow-wrap:anywhere}#questions details{border-bottom:1px solid var(--line);padding:8px 0;margin:0}#questions summary{cursor:pointer;padding:7px 0}.selectedTags .pill{background:var(--red);color:white}#questions>.solid{margin-top:12px}#stars{display:flex;align-items:center;flex-wrap:wrap;margin:12px 0 0}#stars>button{font-size:clamp(22px,6vw,30px);padding:0;width:15%;max-width:42px;min-height:42px}#ratingValue{color:var(--red);font-weight:bold;font-size:16px;margin-left:5px;white-space:nowrap}.ratingOptions{width:100%;display:flex;gap:16px}#stars .ratingOptions button{font-size:14px;color:var(--ink);padding:6px 0;text-decoration:underline;text-underline-offset:4px}#modal .flex label{min-width:0}#modal input{min-width:0;max-width:100%;box-sizing:border-box}#removeWish{font-size:14px;margin-top:8px}.topicFollow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 17px}.topicFollow button{font-size:15px;padding:6px 12px;border:1px solid var(--line);border-radius:20px;color:var(--red);overflow-wrap:anywhere}</style>
 <header><div class=logo>What</div><div class=signature>one’s journey</div><button id=account class=text>个人账户</button></header>
 <main><section id=memory><h1>My <i>Shelf</i></h1><p class=sub>我的播客架</p><div id=stats></div><div class=choices><button id=heard>播客架</button><button id=wanted>心愿架</button></div><div id=shelves></div><p class=meta id=hint></p><p id=status role=status></p></section>
 <section id=home><p id=guestHint hidden>访客试用 · 手记仅在当前页面保留</p><h1>Discover<i>.</i></h1><p class=sub>寻找下一期</p>
@@ -12,7 +12,7 @@ form{margin:30px 0 34px;border-bottom:1px solid #746451;padding:0 0 12px}form in
 <nav><a href="#home" id=homeLink><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21V10L12 3l9 7v11h-6v-7H9v7z"/></svg>Home</a><a href="#memory" id=memoryLink><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3h5v17H3zM10 5h4v15h-4zM16 5l4-1 3 15-4 1z"/></svg>Memory</a></nav>
 <dialog id=welcome aria-label="个人账户"><div class=logo>What</div><div id=questions></div><div id=warning role=alert></div></dialog><dialog id=modal><button id=close aria-label="关闭">×</button><div class=flex id=title></div><div id=fields hidden><input id=show placeholder="播客名"><input id=episode placeholder="单期标题"></div><details><summary>Show Notes · 节目简介</summary><p id=desc></p></details>
 <div class=flex><label>收听日期<input id=d type=date required></label><label>收听分钟数<input id=mins type=number min=0 step=1 placeholder="未知"></label></div>
-<div id=stars></div><label>标签<input id=tags placeholder="历史、人文、旅行"></label><label>听后感<textarea id=n rows=3 placeholder="想记住的那句话…"></textarea></label><div class=flex><button id=del class=text>删除</button><button id=wish>加入心愿架</button><button class=solid id=save>加入播客架</button></div><p id=note role=alert></p></dialog>
+<div id=stars></div><button id=removeWish type=button class=text hidden>移出心愿架</button><label>标签<input id=tags placeholder="历史、人文、旅行"></label><label>听后感<textarea id=n rows=3 placeholder="想记住的那句话…"></textarea></label><div class=flex><button id=del class=text>删除</button><button id=wish>加入心愿架</button><button class=solid id=save>加入播客架</button></div><p id=note role=alert></p></dialog>
 <script>
 const $=id=>document.getElementById(id),today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10)
 const samples=[['古巴，海风里的旧时光','时与集 · 58 分钟','沿着甘蔗、音乐和移民的足迹，听哈瓦那人讲历史怎样改变一家人的日常。'],['毛冬聊留学经历与文化冲击','基本无害 · 92 分钟','离开北京后，哪些生活细节让人重新认识自己的家乡？'],['重读南方周末新年献词','西西弗高策 · 66 分钟','从历年献词的用词变化，回看媒体与时代的关系。'],['见天地 · 散步奇遇记','无聊斋 · 74 分钟','聊聊在路上偶遇的陌生人。'],['冰岛女性的历史与社会变迁','时与集 · 45 分钟','走近冰岛女性的工作和家庭生活。'],['一次采访结束之后','现场现场 · 51 分钟','记者如何与报道中的人保持联系？']]
@@ -51,16 +51,48 @@ group(wish?'想听的播客':'听过的播客',names,name=>{
 $('hint').textContent=items.length||names.length?'整档播客来自兴趣问卷，只有听过的单期计入时长。':wish?'看到感兴趣的单期，点「加入心愿架」留着以后听。':'听完后点「加入播客架」，在这里记录收听时长。'}
 $('heard').onclick=()=>{shelfView='heard';render()}
 $('wanted').onclick=()=>{shelfView='wish';render()}
+$('removeWish').onclick=async()=>{
+ if(!draftWish||!confirm('移出心愿架并删除这条心愿的笔记和评分？'))return
+ try{await persistAccount({...user,wishes:wishList().filter(x=>x!==draftWish)});$('modal').close();render()}catch(e){$('note').textContent=e.message}
+}
 $('wish').onclick=async()=>{
  let ep=current||[$('episode').value.trim(),$('show').value.trim(),'']
  if(!ep[0]||!ep[1])return $('note').textContent='请填写播客名和标题'
- let next=wishList().filter(r=>!same(r.ep,ep))
- if(!draftWish)next.unshift({ep,tags:$('tags').value,note:$('n').value})
+ let next=wishList().filter(r=>r!==draftWish)
+ if(!draftWish&&next.some(r=>same(r.ep,ep)))return $('note').textContent='心愿架已收藏这期，请从原记录修改。'
+ next.unshift({...draftWish,ep,score,tags:$('tags').value,note:$('n').value})
  try{await persistAccount({...user,wishes:next})}catch(e){$('note').textContent=e.message;return}
  shelfView='wish';$('modal').close();render();location.hash='memory';route()
 }
-function stars(){$('stars').replaceChildren();for(let i of [1,2,3,4,5,0]){let b=make('button',i?'★':'0 星');b.setAttribute('aria-label',i+' 星');if(score!==null&&(i?i<=score:score===0))b.className='on';b.onclick=()=>{score=i;stars()};$('stars').append(b)}}
-function openEntry(a,r){draftWish=a?wishList().find(x=>same(a,x.ep)):null;current=a;$('wish').hidden=!!r;$('wish').textContent=draftWish?'移出心愿架':'加入心愿架';edit=r?.id;score=r?.score??null;stars();$('fields').hidden=!!a;$('title').replaceChildren();$('show').value=$('episode').value='';$('desc').textContent=a?.[2]||'暂无简介';$('desc').parentElement.open=false
+function ratingLabel(value){return value==null?'未评分':value+' 星'}
+function stars(){
+ const root=$('stars');root.replaceChildren()
+ for(let i=1;i<=5;i++){
+  const b=button('★',()=>{score=i;stars()})
+  b.setAttribute('aria-label',i+' 星');b.setAttribute('aria-pressed',String(score===i))
+  if(score!=null&&i<=score)b.className='on'
+  root.append(b)
+ }
+ const value=make('output',ratingLabel(score));value.id='ratingValue';value.setAttribute('aria-live','polite')
+ const options=make('div','','ratingOptions')
+ options.append(button('评为零星',()=>{score=0;stars()}),button('清除评分',()=>{score=null;stars()}))
+ root.append(value,options)
+}
+function openEntry(a,r){
+ const requestedWish=a&&wishList().find(x=>x.ep===a)
+ if(a&&!r&&!requestedWish)r=log.find(x=>same(x.ep,a))
+ draftWish=a&&!r?(requestedWish||wishList().find(x=>same(x.ep,a))):null
+ const saved=r?.ep||draftWish?.ep
+ if(saved&&a&&saved!==a){
+  const merged=(saved[4]?saved:a).slice()
+  for(let i=2;i<=7;i++)merged[i]||=saved[i]||a[i]||''
+  if(directXYZ(saved))merged[7]=saved[7]
+  a=merged
+ }else a=saved||a
+ current=a
+ $('wish').hidden=!!r;$('wish').textContent=draftWish?'保存心愿':'加入心愿架'
+ $('removeWish').hidden=!draftWish
+ edit=r?.id;score=(r||draftWish)?.score??null;stars();$('fields').hidden=!!a;$('title').replaceChildren();$('show').value=$('episode').value='';$('desc').textContent=a?.[2]||'暂无简介';$('desc').parentElement.open=false
 if(a){let box=make('div');box.append(make('h2',a[0]),make('small',a[1]));box.append(platformLinks(a));$('title').append(cover(a),box)}else $('title').append(make('h2','手动记录'))
 $('d').value=r?.date||today();$('mins').value=r?.min??(a?minutes({ep:a})||'':'');$('n').value=r?.note||draftWish?.note||'';$('tags').value=r?.tags||draftWish?.tags||'';$('del').hidden=!r;$('save').textContent=r?'保存修改':'加入播客架';$('note').textContent='';$('modal').showModal()}
 async function storeRows(next,added){if(blocked){$('note').textContent='旧数据无法读取，已暂停写入';return}try{await persistAccount({...user,log:next,wishes:added?wishList().filter(x=>!same(x.ep,added)):wishList()})}catch(e){$('note').textContent=e.message;return}log=next;shelfView='heard';$('modal').close();render();location.hash='memory';route();if(mode==='personal')personal();else if(mode==='world')world(story)}
@@ -117,15 +149,15 @@ if(link){let u;try{u=new URL(link)}catch{}let id=u?.pathname.match(/\/id(\d+)/)?
 if(!id||u.hostname!=='podcasts.apple.com'){begin('链接导入');return results([],'目前支持 Apple Podcasts 链接，其他平台请用节目名称搜索。')}
 return browse(id,'节目单期',u.pathname.match(/^\/([a-z]{2})\//)?.[1]||'cn',u.searchParams.get('i')?.match(/^\d+/)?.[0])}
 let token=begin('搜索结果')
-let [a,b]=await Promise.allSettled([apple('search',q),apple('search',q,'podcast',5)])
+let [sets,showsReply]=await Promise.all([discover([q],['cn','us','tw']),Promise.allSettled(['cn','us','tw'].map(country=>apple('search',q,'podcast',12,country)))])
 if(token!==seq)return
-let data=episodes(a.value||[]),shows=(b.value||[]).filter(x=>x.kind==='podcast'&&x.collectionId)
-if(!shows.length&&!data.length&&(!a.value||!b.value))return failed(q)
+let data=sets.data,shows=[...new Map(showsReply.flatMap(r=>r.value||[]).filter(x=>x.kind==='podcast'&&x.collectionId).map(x=>[String(x.collectionId),x])).values()].slice(0,12)
+if(!shows.length&&!data.length&&!sets.ok){failed(q);followBar(q);return}
 results(data,shows.length||data.length?'':'没找到相关内容，试试更短的关键词。')
 if(data.length)$('results').prepend(make('small','单期 · '+data.length))
 if(shows.length){let box=make('div');box.append(make('small','播客 · '+shows.length))
-for(let x of shows){let btn=make('button','','entry'),info=make('div'),name=x.collectionName||x.trackName;info.append(make('strong',name),make('small',x.artistName||'Apple Podcasts'));btn.append(cover([name,name,'',x.artworkUrl100||x.artworkUrl600]),info,make('small','查看单期'));btn.onclick=()=>browse(x.collectionId,name);box.append(btn)}
-$('results').prepend(box)}}
+for(let x of shows){let btn=make('button','','entry'),info=make('div'),name=x.collectionName||x.trackName;info.append(make('strong',name),make('small',x.artistName||'Apple Podcasts'));btn.append(cover([name,name,'',x.artworkUrl100||x.artworkUrl600]),info,make('small','查看单期'));btn.onclick=()=>browse(x.collectionId,name,x.collectionViewUrl?.match(/apple\.com\/([a-z]{2})\//i)?.[1]||'cn');box.append(btn)}
+$('results').prepend(box)}followBar(q)}
 $('f').onsubmit=e=>{e.preventDefault();search($('q').value.trim())}
 const legacy=log;log=[];blocked=false;
 function route(){let mem=location.hash==='#memory';document.body.classList.toggle('mem',mem);$('homeLink').setAttribute('aria-current',mem?'false':'page');$('memoryLink').setAttribute('aria-current',mem?'page':'false');scrollTo(0,0)}
@@ -135,23 +167,85 @@ const favorites=['基本无害','无聊斋','现场现场','时与集','时语�
 let mode='personal',story=0,round=0
 function modeUI(m){mode=m;for(let id of ['personal','world','recent'])$(id).setAttribute('aria-pressed',String(id===m));$('story').hidden=m!=='world';$('shuffle').hidden=m!=='personal'}
 function panel(m,title){let token=begin(title);modeUI(m);$('reset').hidden=true;$('q').value='';return token}
-const showName=a=>a[1].split(' · ')[0],same=(a,b)=>a[6]&&b[6]?a[6]===b[6]:a[0]===b[0]&&showName(a)===showName(b)
+const showName=a=>a[1].split(' · ')[0]
+function same(a,b){
+ if(a[6]&&b[6]&&String(a[6])===String(b[6]))return true
+ if(a[7]&&a[7]===b[7]&&showName(a)===showName(b))return true
+ if(a[5]&&b[5]&&a[5]!==b[5])return false
+ if(a[6]&&b[6]&&/^\d+$/.test(a[6])&&/^\d+$/.test(b[6])&&!(a[5]&&a[5]===b[5]&&a[1]===b[1]))return false
+ return !!cleanTitle(a[0])&&cleanTitle(a[0])===cleanTitle(b[0])&&cleanTitle(showName(a))===cleanTitle(showName(b))
+}
+const followed=()=>user?.followed||[]
+function followBar(q){
+ let wrap=make('div','','topicFollow')
+ const active=followed().includes(q)
+ if(q&&q.length<=48)wrap.append(button((active?'取消关注 · ':'＋ 关注 · ')+q,async()=>{
+  if(!active&&followed().length>=5)return alert('最多关注 5 个搜索词，请先移除一个。')
+  try{await persistAccount({...user,followed:active?followed().filter(x=>x!==q):[q,...followed()]});round=0;personal()}catch(e){alert(e.message)}
+ }))
+ if(!q)for(const term of followed())wrap.append(button(term+' ×',async()=>{
+  try{await persistAccount({...user,followed:followed().filter(x=>x!==term)});personal()}catch(e){alert(e.message)}
+ }))
+ if(wrap.childNodes.length)$('results').prepend(wrap)
+}
+function loadDirectory(){
+ return directory??=fetch('./episodes.json').then(r=>r.ok?r.json():{}).catch(()=>({}))
+}
+async function discover(keys,regions){
+ const queries=keys.flatMap(k=>regions.map(country=>[k,country]))
+ const [replies,index]=await Promise.all([Promise.allSettled(queries.map(([k,c])=>apple('search',k,'podcastEpisode',50,c))),loadDirectory()])
+ const data=[],byKey=new Map()
+ function add(a){
+  const n=cleanTitle(showName(a)),t=cleanTitle(a[0])
+  const ids=['id:'+a[6]]
+  if(n&&t)ids.push('title:'+n+'|'+t)
+  if(a[7])ids.push('guid:'+n+'|'+a[7])
+  const old=ids.map(id=>byKey.get(id)).find(b=>b&&same(a,b))
+  if(old){
+   if(!old[7]&&a[7])old[7]=a[7]
+   if(a[2].length>old[2].length)old[2]=a[2]
+   return
+  }
+  data.push(a);for(const id of ids)byKey.set(id,a)
+ }
+ const groups=replies.map(r=>episodes(r.value||[]))
+ for(let i=0;i<50;i++)for(const group of groups)if(group[i])add(group[i])
+ const words=keys.map(cleanTitle).filter(Boolean)
+ for(const [name,pid] of Object.entries(xyzShows)){
+  const [title,art,id]=artMap[name]
+  for(const [eid,ep] of Object.entries(index[pid]||{})){
+   if(!/^[a-f0-9]{24}$/.test(eid)||typeof ep!=='string'||!ep)continue
+   if(!words.some(k=>cleanTitle(ep).includes(k)||cleanTitle(title).includes(k)))continue
+   add([ep,title,'',art,'','', 'xyz:'+eid,xyzBase+'episode/'+eid])
+  }
+ }
+ return {data,ok:replies.some(r=>r.status==='fulfilled')||data.length>0}
+}
 function profile(){
  let w=taste();for(let item of wishList()){let k=showName(item.ep);w.set(k,(w.get(k)||0)+3)}
  for(let r of log){if(r.score==null||r.score===3)continue
  let t=r.ep.slice(0,3).join(' '),v=r.score-3
  for(let k of new Set([showName(r.ep),...String(r.tags||'').split(/[、，,\s#]+/).filter(s=>s.length>1),...topics.filter(k=>t.includes(k))]))w.set(k,(w.get(k)||0)+v)}
  return [...w].filter(([k])=>k).sort((a,b)=>b[1]-a[1])}
-async function pool(keys){let replies=await Promise.allSettled(keys.map(key=>apple('search',key,'podcastEpisode',35)))
-return {ok:replies.some(r=>r.status==='fulfilled'),data:episodes(replies.flatMap(r=>r.value||[])).filter(a=>!log.some(r=>same(a,r.ep))&&!wishList().some(r=>same(a,r.ep)))}}
+async function pool(keys){
+ const terms=[...new Set(keys)]
+ const primary=terms.slice(0,2),rest=terms.slice(2,8)
+ const sets=await Promise.all([discover(primary,['cn',round%2?'tw':'us']),...(rest.length?[discover(rest,['cn'])]:[])])
+ const data=[]
+ for(const a of sets.flatMap(s=>s.data)){
+  if(!data.some(b=>same(a,b))&&!log.some(r=>same(a,r.ep))&&!wishList().some(r=>same(a,r.ep)))data.push(a)
+ }
+ return {ok:sets.some(s=>s.ok),data}
+}
 const topicWords={"历史":["历史","世界史","中国史","战争史","冷战","王朝","古代","近代史","殖民","帝国","史料"],"中国史":["中国史","中国历史","明朝","清朝","唐朝","汉朝","战国","宋代","民国","近代中国","春秋战国"],"世界史":["世界史","世界历史","古罗马","中世纪","殖民","苏联","一战","二战","冷战","大航海"],"外交史":["外交史","建交","冷战","外交关系"],"口述史":["口述史","口述历史","亲历者","亲历","口述实录"],"国际关系":["国际关系","国际局势","地缘政治","外交","国际政治","联合国","制裁","贸易战"],"东亚社会":["东亚","日本社会","韩国社会","日本人","韩国人","日本文化","韩国文化"],"新闻":["新闻","记者调查","报道","调查记者","时事"],"新闻调查":["新闻调查","调查报道","调查记者","深度报道","采访手记","新闻现场"],"记者访谈":["记者访谈","记者对谈","采访记者","驻外记者","一线记者","记者手记"],"媒体观察":["新闻业","新闻媒体","媒体人","南方周末","新闻学","新闻行业","报社","纸媒"],"社会议题":["社会议题","社会问题","老龄化","不平等","社会保障","阶层","城乡","流动人口"],"普通人故事":["普通人","亲历","真实故事","亲身经历","打工者","我的故事"],"人物访谈":["专访","对谈","访谈","人物采访","人物专访"],"女性主义":["女性主义","女权主义","女权","女性处境","女性权益","性别平等"],"性别议题":["性别议题","性别","男女平等","父权","厌女","女性困境","女性主义"],"文化差异":["文化差异","文化冲击","跨文化","文化碰撞","异国生活","文化认同"],"留学":["留学","海外求学","交换生","海归","出国读书","申请季","海外读书"],"旅行":["旅行","旅游","游记","旅途","旅居","徒步","自驾","背包客"],"城市漫游":["城市漫游","citywalk","城市漫步","街区","漫游","城市散步"],"人文":["人文","哲学","社会学","人类学","文化史","思想史","文学","文化研究"],"文学":["文学","小说","诗歌","散文","作家","文学奖","红楼梦"],"读书":["读书","书单","阅读","书评","新书","小说","好书"],"艺术":["艺术","美术","油画","雕塑","摄影","展览","博物馆"],"电影":["电影","影评","导演","影院","纪录片","票房","奥斯卡"],"剧集":["剧集","电视剧","美剧","韩剧","日剧","追剧","网剧","国产剧"],"影视":["影视","电影","剧集","导演","电视剧","影评"],"音乐":["音乐","专辑","乐队","作曲","歌手","摇滚","古典乐"],"音乐史":["音乐史","乐史","摇滚史","音乐历史"],"英语":["英语","英文","english","ielts","雅思","托福"],"英语听力":["英语听力","听力训练","英语精听","英语口语","英语学习","英文原声","english"],"喜剧":["喜剧","脱口秀","相声","单口","漫才","爆笑"],"脱口秀":["脱口秀","单口喜剧","开放麦","喜剧演员","漫才"],"朋友闲聊":["闲聊","唠嗑","聊天会","朋友聚会","碎碎念"],"生活":["日常生活","生活方式","生活习惯","独居","租房","搬家","日常琐事"],"个人成长":["个人成长","自我成长","自我认知","自我探索","自我接纳","自律","内耗"],"心理":["心理","抑郁","焦虑","依恋","情绪","创伤","心理学"],"情绪管理":["情绪","焦虑","压力管理","内耗","愤怒","松弛感"],"亲密关系":["亲密关系","恋爱","婚姻","婚恋","伴侣","分手","离婚"],"职场":["职场","工作环境","同事","跳槽","上班","打工","面试","辞职"],"职业选择":["职业","转行","求职","换工作","跳槽","裸辞","就业","实习"],"教育":["教育","学校","教师","育儿","高考","家庭教育"],"运动健康":["运动","健身","跑步","饮食健康","睡眠","营养"],"医学":["医学","医疗","疾病","治疗","诊断","医生"],"科技":["科技","技术创新","人工智能","芯片","机器人","大模型"],"人工智能":["人工智能","大模型","生成式ai","机器学习","chatgpt","深度学习","智能体"],"科技趋势":["科技趋势","前沿科技","人工智能","芯片","机器人","自动驾驶","具身智能"],"游戏":["游戏","电竞","玩家","主机游戏"],"商业":["商业","品牌","企业","生意","公司战略","创业"],"品牌故事":["品牌","品牌史","品牌故事","创始人","消费品牌"],"商业史":["商业史","企业史","公司史","商业往事","兴衰史"],"创业":["创业","创始人","初创","融资","风投"],"理财":["理财","投资","基金","资产配置","存钱","养老金"],"个人理财":["个人理财","家庭理财","存钱","储蓄","养老规划","定投","资产配置"]}
 function rankPersonal(a,w){
  const title=a[0].normalize('NFKC').toLowerCase(), intro=a[2].replace(/<[^>]*>|https?:\/\/\S+/gi,' ').normalize('NFKC').toLowerCase().split(/本期主播|关注我们|商务合作|本期音乐|往期推荐|加入听友/)[0].slice(0,650)
  let hits=[]
- for(const tag of user.tags){
-  const words=topicWords[tag]||[tag]
+ for(const tag of new Set([...followed(),...user.tags])){
+  const words=Object.hasOwn(topicWords,tag)?topicWords[tag]:[tag.normalize('NFKC').toLowerCase()]
   const find=t=>words.find(word=>t.includes(word))||(tag==='人工智能'&&/\bai\b/i.test(t)?'AI':'')
   let strong=find(title),soft=strong?'':find(intro)
+  if(!strong&&!soft&&followed().includes(tag)&&cleanTitle(tag).length>1&&cleanTitle(showName(a)).includes(cleanTitle(tag)))hits.push({tag,word:tag,points:9})
   if(strong||soft)hits.push({tag,word:strong||soft,points:strong?12:5})
  }
  if(!hits.length)return null
@@ -159,7 +253,7 @@ function rankPersonal(a,w){
  let rating=log.filter(r=>showName(r.ep)===showName(a)&&r.score!=null).reduce((s,r)=>s+r.score-3,0)
  let boost=w.filter(([name])=>name===showName(a)||artMap[name]?.[0]===showName(a)).reduce((s,x)=>s+x[1],0)
  const score=hits.reduce((s,h)=>s+h.points,0)+Math.min(3,Math.max(-3,boost))+Math.max(-3,Math.min(3,rating))
- const why=hits.slice(0,2).map(h=>h.tag+' · '+(h.points===12?'标题':'简介')+'含「'+h.word+'」').join(' / ')
+ const why=hits.slice(0,2).map(h=>h.tag+' · '+(h.points===12?'标题':h.points===9?'节目名':'简介')+'含「'+h.word+'」').join(' / ')
  return {a,score,why,tags:hits.map(x=>x.tag)}
 }
 function balance(list,tags){
@@ -183,8 +277,8 @@ function ranked(list,ok,limit,balanced=false){let data=[],counts=new Map()
 async function personal(){let token=panel('personal','为你推荐'),w=profile()
  let keys=seeds(w)
  let {data,ok}=await pool(keys.length?keys:['历史']);if(token!==seq)return
- ranked(balance(data.map(a=>rankPersonal(a,w)),user.tags),ok,10,true)
- $('results').prepend(make('small','只推荐标题或简介匹配兴趣的单期。点击档案可细选标签。','intro'))}
+ ranked(balance(data.map(a=>rankPersonal(a,w)),[...followed(),...user.tags]),ok,10,true)
+ $('results').prepend(make('small','按兴趣和关注词联网查找，已过滤听过和想听的单期。','intro'));followBar('')}
 const dailyOrigin='.'
 let daily=null,guest=false
 function chinaTime(t){return new Date(t+28800000).toISOString().slice(0,16).replace('T',' ')}
@@ -331,7 +425,7 @@ function seeds(w){
  const tags=user.tags,keys=tags.map(tag=>{const words=[...new Set([tag,...(topicWords[tag]||[])])];return words[round%words.length]})
  const related=w.filter(([k,v])=>v>0&&catalog.some(c=>c[1]===k&&c[2].split(' ').some(t=>tags.includes(t)))).map(x=>x[0])
  for(let i=0;i<Math.min(2,related.length);i++)keys.push(related[(round*2+i)%related.length])
- return [...new Set(keys)]
+ const list=followed(),all=[...new Set([...list,...keys])];return all.map((_,i)=>all[(i+round*2)%all.length]).slice(0,8)
 }
 const xyzShows={"岩中花述":"625635587bfca4e73e990703","天真不天真":"65cef9e3cace72dff8d98de3","自我进化论":"5e5de5cb418a84a0467beb90","知行小酒馆":"6013f9f58e2f7ee375cf4216","凹凸电波":"5e2839ca418a84a0462431b7","声动早咖啡":"60de7c003dd577b40d5a40f3","无人知晓":"611719d3cb0b82e1df0ad29e","纵横四海":"62694abdb221dd5908417d1e","文化有限":"5e4515bd418a84a046e2b11a","西西弗高速":"665c17db078f60650296f455","思文，败类":"64228877179eec53318a7182","忽左忽右":"5e4ee557418a84a0466737b7","搞钱女孩":"63d945ece725b5378a158d29","半拿铁":"62382c1103bea1ebfffa1c00","随机波动":"5e7cc741418a84a046b0c2bd","独树不成林":"64acd33c7a3d479103fbd32d","无聊斋":"5e280fac418a84a0461fb129","声东击西":"5e2831ed418a84a046231c00","商业就是这样":"6022a180ef5fdaddc30bb101","肥话连篇":"61d50d72ee197a3aac3dac42","谐星聊天会":"5e280fa7418a84a0461f912b","面基":"6388760f22567e8ea6ad070f","日谈公园":"5e280faa418a84a0461f9ad8","高效磨耳朵":"602c83ccbc1c2d25787e76aa","硅谷101":"5e5c52c9418a84a04625e6cc","不开玩笑":"61791d921989541784257779","东腔西调":"5f72b66083c34e85dd14fde9","故事FM":"5e280fad418a84a0461fb38b","展开讲讲":"5e280faa418a84a0461f9bfb","不合时宜":"5e280fb8418a84a0461fd076","沈奕斐的播客":"5f4e170c9504bbdb77566a19","没理想编辑部":"5e2aaf28418a84a046542eb7","蜜獾吃书":"625e7ba592a9f7a721b86d20","基本无害":"5eae66d1418a84a046472b4d","跳岛FM":"5e7bab45418a84a0460b58f6","看理想圆桌":"5e4ff4c7418a84a046977618","不在场":"5e4ff325418a84a04695f8ee","三五环":"5e280fab418a84a0461faa3c","世界莫名其妙物语":"5ec74981418a84a046d8a006","一席":"5e285326418a84a04627343f","历史学人":"641a56fc15e3dbb6fc3545b2","路书":"5e3d21eb418a84a04619b793","博物志":"5e280faa418a84a0461f9d8d","日知录":"5f31177b9504bbdb779e1857","时差":"5eef4063418a84a0466f2e89","机核游戏频道":"5e280fb0418a84a0461fc251","硬地骇客":"640ee2438be5d40013fe4a87","边角聊":"6385c023afa7be22a6ba3df6","螺丝在拧紧":"6038445497d1b2c8c42d29ba","Talk三联":"61e7b5314675a08411f51319","大内密谈":"5e3bdf08418a84a046fb556c","跟宇宙结婚":"5e284c39418a84a046263d8a","放学以后":"6024c3e5bc1c2d25787e74a5","科技早知道":"5e74b52c418a84a046ecaceb","宇宙乘客":"5e74da7f418a84a046fc6139","来都来了":"5ebcf445418a84a046c2e26d","无业游民":"5e280faa418a84a0461f9c91","陈说历史":"5e77365e418a84a046b3f2cd","过刊":"5eb42a94418a84a0460c4328","正经叭叭":"60e43cecc4e7c8188c2f92a4","贤者时间":"5e285523418a84a04627767d","现场！现场！":"6667bc1894977a26ef7f7f16","疯投圈":"5e280faf418a84a0461fbd39","乱翻书":"61358d971c5d56efe5bcb5d2","三个火呛手":"642ea4a1f54371d8b2d75168","歪波音室":"5e5be2b3418a84a046127763","不止读书":"6050c4708ff254143361678d","组织进化论":"606547c8e5c273d2a3689a3e","张小珺":"626b46ea9cbbf0451cf5a962","史蒂夫说":"64379296ff8a107611a67208","早安英文":"5e4a8e91418a84a046bbb743","黑水公园":"5e280faf418a84a0461fba0d","消费新知":"6023c77a258bb5afeca71ff1","野史下酒":"5e7eb7a8418a84a0465d6131","红楼慢炖":"6152cdfdfe9d08537eeaef2c","晚点聊":"61933ace1b4320461e91fd55","电影巨辩":"64259df8179eec5331c4aecc","公司茶水间":"6278b07ad6e7a5551f799dd0","历史剥壳":"61b480a6895990fbfb762a31","井户端会议":"5e2853cb418a84a0462747cf","时差八小时":"60d2db78f16a0bcdcec7a31c","大小马聊科技":"61dab969ab2c6dcf05d5ffdf","fit4life":"5e280faa418a84a0461f99b5","这病说来话长":"63995a333a2b7eba5ceb4658","读库立体声":"60f54b75d11a7622d645df4e","是个人物":"60e6bffed1be90bbd96e4b26","一言不合":"5e280fab418a84a0461fa5f3","艺术叨叨":"5e91a4e4418a84a046206337","All Ears English":"5e2946c5418a84a0463972a4","无时差研究所":"5e280fa8418a84a0461f9384","问题青年":"6049a089b875ad149b233c55","创业内幕":"5e7cccf8418a84a046c4e7f9","剧谈社":"5f9c319783c34e85dd48ac2f","保持通话":"60336ff53fb239af6489ccf1","起朱楼宴宾客":"61dd99a47b29652ff572257b","东亚观察局":"5e9a4e25418a84a046bc6156"}
 const xyzBase='https://www.xiaoyuzhoufm.com/'
@@ -361,14 +455,13 @@ function platformLinks(a,name){
  else if(pid){
   let el=add('小宇宙 · 节目主页',xyzBase+'podcast/'+pid)
   if(a){
-   directory??=fetch('./episodes.json').then(r=>r.ok?r.json():{}).catch(()=>({}))
-   directory.then(data=>{let id=exactEpisode(data,pid,a[0]);if(id){el.href=xyzBase+'episode/'+id;el.textContent='小宇宙 · 本期'}})
+   loadDirectory().then(data=>{let id=exactEpisode(data,pid,a[0]);if(id){el.href=xyzBase+'episode/'+id;el.textContent='小宇宙 · 本期'}})
   }
  }else{
   row.append(button('复制标题去小宇宙搜索',async()=>{let text=showName(a)+' '+a[0];try{await navigator.clipboard.writeText(text);warningCopy.textContent='已复制，请在小宇宙粘贴搜索。'}catch{prompt('复制后在小宇宙搜索',text)}},'text'))
   let warningCopy=make('small');row.append(warningCopy)
  }
- if(a&&!ep&&draftWish&&draftWish.ep===a){
+ if(a&&!ep&&draftWish&&current===a){
   const manual=button('补充小宇宙单期链接',async()=>{
    let raw=prompt('粘贴这期的小宇宙分享链接')
    if(!raw)return
@@ -376,7 +469,7 @@ function platformLinks(a,name){
    if(!id)return $('note').textContent='需要小宇宙的单期分享链接。'
    const copy=a.slice();copy[7]=xyzBase+'episode/'+id
    try{
-    await persistAccount({...user,wishes:wishList().map(x=>x.ep===a?{...x,ep:copy}:x)})
+    await persistAccount({...user,wishes:wishList().map(x=>x===draftWish?{...x,ep:copy}:x)})
     current=copy;draftWish=wishList().find(x=>x.ep===copy);row.replaceWith(platformLinks(copy));render()
    }catch(e){$('note').textContent=e.message}
   },'text')
